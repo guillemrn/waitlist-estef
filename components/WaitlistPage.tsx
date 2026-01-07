@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useTransition } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Sparkles, CheckCircle, Loader2, AlertCircle } from "lucide-react";
 import clsx from "clsx";
 import { twMerge } from "tailwind-merge";
+import { submitToMake } from "@/app/actions";
 
 function cn(...inputs: (string | undefined | null | false)[]) {
     return twMerge(clsx(inputs));
@@ -13,26 +14,20 @@ function cn(...inputs: (string | undefined | null | false)[]) {
 export default function WaitlistPage() {
     const [email, setEmail] = useState("");
     const [isFocused, setIsFocused] = useState(false);
-    const [isPending, setIsPending] = useState(false);
+    const [isPending, startTransition] = useTransition();
     const [status, setStatus] = useState<{ success?: boolean; message?: string } | null>(null);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            setStatus({ success: false, message: "Por favor ingresa un correo válido." });
-            return;
-        }
-
         setStatus(null);
-        setIsPending(true);
 
-        // Simular envío
-        await new Promise(resolve => setTimeout(resolve, 1500));
-
-        setStatus({ success: true, message: "¡Gracias! Te avisaremos pronto." });
-        setEmail("");
-        setIsPending(false);
+        startTransition(async () => {
+            const formData = new FormData();
+            formData.append("email", email);
+            const result = await submitToMake(formData);
+            setStatus(result);
+            if (result.success) setEmail("");
+        });
     };
 
     // Animation variants
@@ -91,7 +86,7 @@ export default function WaitlistPage() {
                 <motion.div variants={itemVariants} className="mb-8">
                     <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-sand-gold)]/30 bg-[var(--color-sand-gold)]/5 px-4 py-1.5 backdrop-blur-sm">
                         <span className="text-[10px] sm:text-xs font-semibold tracking-wider text-[var(--color-sand-gold)] uppercase">
-                            🚀 Lanzamiento 2025 | Estefanía García
+                            🚀 Lanzamiento 2026 | Estefanía García
                         </span>
                     </div>
                 </motion.div>

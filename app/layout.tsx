@@ -16,7 +16,7 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "Lanzamiento 2025 | Estefanía García",
+  title: "Lanzamiento 2026 | Estefanía García",
   description: "La estrategia detrás de las marcas memorables.",
 };
 
