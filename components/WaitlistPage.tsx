@@ -2,7 +2,7 @@
 
 import React, { useState, useTransition } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Sparkles, CheckCircle, Loader2, AlertCircle } from "lucide-react";
+import { ArrowRight, Sparkles, CheckCircle, Loader2, AlertCircle, Rocket } from "lucide-react";
 import clsx from "clsx";
 import { twMerge } from "tailwind-merge";
 import { submitToMake } from "@/app/actions";
@@ -85,8 +85,9 @@ export default function WaitlistPage() {
                 {/* Top Tag */}
                 <motion.div variants={itemVariants} className="mb-8">
                     <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-sand-gold)]/30 bg-[var(--color-sand-gold)]/5 px-4 py-1.5 backdrop-blur-sm">
+                        <Rocket className="h-4 w-4 text-[var(--color-sand-gold)]" />
                         <span className="text-[10px] sm:text-xs font-semibold tracking-wider text-[var(--color-sand-gold)] uppercase">
-                            🚀 Lanzamiento 2026 | Estefanía García
+                            Lanzamiento 2026 | Estefanía García
                         </span>
                     </div>
                 </motion.div>
@@ -173,7 +174,17 @@ export default function WaitlistPage() {
             >
                 <div className="flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 backdrop-blur-sm">
                     <Sparkles className="h-3 w-3 text-[var(--color-sand-gold)]" />
-                    <span className="text-[10px] font-medium text-white/50">Designed by Partner AI</span>
+                    <span className="text-[10px] font-medium text-white/50">
+                        Designed & Developed by{" "}
+                        <a
+                            href="https://guillermoml.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[var(--color-sand-gold)] hover:underline"
+                        >
+                            Guillermo
+                        </a>
+                    </span>
                 </div>
             </motion.footer>
         </div>
