@@ -177,7 +177,7 @@ export default function WaitlistPage() {
                     <span className="text-[10px] font-medium text-white/50">
                         Designed & Developed by{" "}
                         <a
-                            href="https://guillermoml.com"
+                            href="https://guillermoml.com?ref=estefania"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-[var(--color-sand-gold)] hover:underline"
